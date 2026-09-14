@@ -1,5 +1,5 @@
 # Stage 1: Build dependencies
-FROM python:slim-bullseye
+FROM python:slim-trixie
 
 RUN apt-get update && apt-get upgrade -y && \
 #    apt-get install -y python3-pip \
