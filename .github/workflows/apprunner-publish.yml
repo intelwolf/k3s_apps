@@ -7,7 +7,7 @@ name: Apprunner
 
 on:
   schedule:
-    - cron: '33 10 12 * *'
+    - cron: '33 04 */14 * *'
   workflow_dispatch:
   push:
     branches: [ "master" ]
@@ -97,7 +97,7 @@ jobs:
       - name: Scan image
         if: matrix.platform == 'linux/amd64'
         id: scan
-        uses: sysdiglabs/scan-action@v5
+        uses: sysdiglabs/scan-action@v6
         with:
           image-tag: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           sysdig-secure-url: ${{ env.SYSDIG_SECURE_ENDPOINT }}
